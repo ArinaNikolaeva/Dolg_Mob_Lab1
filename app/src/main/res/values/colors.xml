@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="nav_icon_color">#000000</color> <!-- Чёрный цвет, можно заменить -->
+    <color name="nav_text_color">#FF0000</color> <!-- Красный цвет для текста -->
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    >
+
+    <!-- Название песни -->
+    <EditText
+        android:id="@+id/editTextTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Название"
+        android:inputType="text" />
+
+    <!-- Исполнитель -->
+    <Spinner
+        android:id="@+id/spinnerArtists"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+
+    <!-- Длительность -->
+    <EditText
+        android:id="@+id/editTextDuration"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Длительность"
+        android:inputType="text" />
+
+    <!-- Жанр -->
+    <RadioGroup
+        android:id="@+id/radioGroupGenre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/radioRock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Рок" />
+
+        <RadioButton
+            android:id="@+id/radioPop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Поп" />
+
+        <RadioButton
+            android:id="@+id/radioJazz"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Джаз" />
+    </RadioGroup>
+
+    <!-- Кнопка сохранения -->
+    <Button
+        android:id="@+id/buttonSave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Сохранить" />
+</LinearLayout>

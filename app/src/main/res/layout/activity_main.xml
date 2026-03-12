@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Приветствие -->
+    <TextView
+        android:id="@+id/textGreeting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Добро пожаловать!"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+
+    <!-- RecyclerView для списка песен -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewSongs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"/>
+
+    <!-- FloatingActionButton для добавления новой композиции -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/buttonAdd"
+        style="@style/MyFABStyle"
+        android:layout_margin="16dp"
+        android:layout_gravity="end|bottom"
+        app:srcCompat="@drawable/ic_add"
+        app:tint="@null"
+        android:contentDescription="Добавить"/>
+
+    <Button
+        android:id="@+id/buttonThreadDemo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Демо потоков (поиск артиста)"
+        android:layout_margin="8dp"/>
+
+    <Button
+        android:id="@+id/buttonCoroutineDemo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Демо корутин (статистика)"
+        android:layout_margin="8dp"/>
+
+    <!-- Нижняя навигация -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@android:color/black"
+
+        />
+
+
+</LinearLayout>

@@ -1,0 +1,18 @@
+<resources>
+    <style name="MyFABStyle" parent="@style/Widget.MaterialComponents.FloatingActionButton">
+        <!-- Размер FAB -->
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+
+        <!-- Свой размер иконки -->
+        <item name="fabCustomSize">56dp</item>
+        <item name="maxImageSize">56dp</item>
+
+        <!-- Убираем отступы внутри FAB -->
+        <item name="android:padding">0dp</item>
+
+        <!-- Если не хотите, чтобы иконка окрашивалась tint'ом -->
+        <item name="android:tintMode">src_in</item>
+        <item name="android:tint">@null</item>
+    </style>
+</resources>
