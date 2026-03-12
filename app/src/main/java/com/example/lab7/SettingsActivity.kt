@@ -109,18 +109,21 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun editSong(songEntity: SongEntity) {
-        val dialog = EditSongDialog(this, songEntity) { updatedEntity -> // <- updatedEntity — это уже SongEntity
+        val dialog = EditSongDialog(this, songEntity) { updatedEntity ->
             lifecycleScope.launch {
+                // Сохраняем в базу данных
                 songDao.update(updatedEntity)
+
+                // Обновляем в адаптере
                 val index = adapter.adapterPositionById(updatedEntity.id)
                 if (index != -1) {
                     adapter.updateSong(index, updatedEntity)
                 }
+
+                Toast.makeText(this@SettingsActivity, "Сохранено", Toast.LENGTH_SHORT).show()
             }
         }
-
         dialog.show()
-
     }
 
 

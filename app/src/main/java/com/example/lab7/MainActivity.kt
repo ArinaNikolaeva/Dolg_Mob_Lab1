@@ -122,15 +122,27 @@ class MainActivity : AppCompatActivity() {
                 .show()
         }
 
-        // Демонстрация корутин
+        // Демонстрация корутин с выбором артиста
         findViewById<Button>(R.id.buttonCoroutineDemo).setOnClickListener {
             lifecycleScope.launch {
                 val artists = artistDao.getAllArtists()
-                if (artists.isNotEmpty()) {
-                    showArtistStatistics(artists[0].id)
-                } else {
-                    Toast.makeText(this@MainActivity, "Нет артистов", Toast.LENGTH_SHORT).show()
+                if (artists.isEmpty()) {
+                    Toast.makeText(this@MainActivity, "Сначала добавьте артистов", Toast.LENGTH_SHORT).show()
+                    return@launch
                 }
+
+                // Создаем массив имен для выбора
+                val artistNames = artists.map { it.name }.toTypedArray()
+
+                // Диалог выбора артиста
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Выберите артиста")
+                    .setItems(artistNames) { _, which ->
+                        val selectedArtist = artists[which]
+                        showArtistStatistics(selectedArtist.id)
+                    }
+                    .setNegativeButton("Отмена", null)
+                    .show()
             }
         }
 
@@ -160,7 +172,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        loadSongsFromDatabase()
+        loadSongsFromDatabase() // обновляем список при возвращении на главный экран
     }
 
     private fun loadSongsFromDatabase() {

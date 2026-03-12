@@ -1,5 +1,6 @@
 package com.example.lab7
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Toast
@@ -9,8 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.launch
-import android.widget.Button
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import android.view.MenuItem
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class ArtistActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
@@ -22,16 +24,15 @@ class ArtistActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_artist)
         // Настройка нижней навигации для артистов
+
         val bottomNavigationView = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        bottomNavigationView.setOnItemSelectedListener { item ->
+        bottomNavigationView.setOnItemSelectedListener { item: MenuItem ->
             when (item.itemId) {
                 R.id.nav_home -> {
-                    // Вернуться на главную
                     finish()
                     true
                 }
                 R.id.nav_settings -> {
-                    // Открыть настройки
                     val intent = Intent(this, SettingsActivity::class.java)
                     startActivity(intent)
                     true
